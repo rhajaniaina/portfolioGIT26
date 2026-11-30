@@ -2,8 +2,11 @@
 const TOOLS=["HTML / CSS","JavaScript","Python","SQL","Git","Notion","C#",".NET"];
 const ROLES=["des interfaces soignées","des applications utiles","des outils pour les autres","des projets en équipe"];
 const PROJECTS=[
-  {t:"KOO2FOURCHETTE",cat:"Web",year:2026,viz:"grid",
+  {t:"KOO2FOURCHETTE",cat:"Web",year:2026,viz:"grid",img:"koo2fourchette.jpg",
    d:"site vitrine permettant de naviguer à travers les différents menu et avis proposé par la restauration",stack:["HTML","CSS"]},
+  {t:"Workout Planner",cat:"API",year:2026,viz:"bars",
+   d:"Développement d'API centré sur le fitness.",stack:["API","MVC"],
+   href:"https://github.com/BTS-SIO2-2026/workout-planner-mvc"},
 ];
 const SKILLS=[
   {g:"Développement",items:[["HTML / CSS",2],["JavaScript",2],["Python",2],["SQL",2],["C#",1]]},
@@ -76,11 +79,11 @@ const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
   const grid=$("#grid");
   grid.innerHTML=PROJECTS.map((p,i)=>
     '<li data-r data-cat="'+p.cat+'" style="--d:'+(i%2*100)+'ms"><article class="card">'+
-    '<div class="card-viz"><svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+viz[p.viz]()+'</svg></div>'+
+    '<div class="card-viz">'+(p.img?'<img src="'+p.img+'" alt="Aperçu du projet '+p.t+'">':'<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+viz[p.viz]()+'</svg>')+'</div>'+
     '<div class="card-body"><div class="meta"><span class="tag">'+p.cat+'</span><span>'+p.year+'</span></div>'+
     '<h3>'+p.t+'</h3><p>'+p.d+'</p>'+
     '<ul class="stack">'+p.stack.map(s=>"<li>"+s+"</li>").join("")+'</ul>'+
-    '<a class="more" href="'+p.href+'" target="_blank" rel="noopener">Voir le projet <span aria-hidden="true">↗</span></a></div></article></li>'
+    (p.href?'<a class="more" href="'+p.href+'" target="_blank" rel="noopener">Voir le projet <span aria-hidden="true">↗</span></a>':'')+'</div></article></li>'
   ).join("");
   $$(".card",grid).forEach(c=>c.addEventListener("pointermove",e=>{
     const r=c.getBoundingClientRect();
